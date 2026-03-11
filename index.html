@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>接金币小游戏</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #1a1a2e;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+    #gameWrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+    #gameCanvas {
+      display: block;
+      border-radius: 12px;
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.3), 0 0 80px rgba(255, 215, 0, 0.1);
+      cursor: none;
+    }
+    #overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-radius: 12px;
+      background: rgba(10, 10, 30, 0.82);
+      backdrop-filter: blur(4px);
+      z-index: 10;
+    }
+    #overlay h1 {
+      font-size: 2.6rem;
+      color: #FFD700;
+      text-shadow: 0 0 20px rgba(255,215,0,0.8);
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+    #overlay .subtitle {
+      color: #aaa;
+      font-size: 1rem;
+      margin-bottom: 32px;
+    }
+    #overlay .score-display {
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 28px;
+    }
+    #overlay .score-display span {
+      color: #FFD700;
+      font-weight: bold;
+      font-size: 2rem;
+    }
+    #overlay .tip {
+      color: #888;
+      font-size: 0.85rem;
+      margin-top: 16px;
+    }
+    #startBtn {
+      padding: 14px 48px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #1a1a2e;
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(255, 165, 0, 0.5);
+      transition: transform 0.15s, box-shadow 0.15s;
+      letter-spacing: 1px;
+    }
+    #startBtn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 6px 28px rgba(255, 165, 0, 0.7);
+    }
+    #startBtn:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+  <div id="gameWrapper">
+    <canvas id="gameCanvas" width="520" height="640"></canvas>
+    <div id="overlay">
+      <h1>接金币</h1>
+      <p class="subtitle">左右移动接住天降的金币！</p>
+      <div class="score-display" id="scoreDisplay" style="display:none">
+        得分：<span id="finalScore">0</span>
+      </div>
+      <button id="startBtn">开始游戏</button>
+      <p class="tip">← → / A D 移动 &nbsp;|&nbsp; Space / R 时空回退（最多 5 秒）</p>
+    </div>
+  </div>
+
+  <script src="js/Sprite.js"></script>
+  <script src="js/Player.js"></script>
+  <script src="js/Coin.js"></script>
+  <script src="js/Particle.js"></script>
+  <script src="js/InputManager.js"></script>
+  <script src="js/GameLayerRenderer.js"></script>
+  <script src="js/GameController.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
